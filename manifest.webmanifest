@@ -1,0 +1,19 @@
+{
+  "name": "Alpha Exchange",
+  "short_name": "Alpha Exchange",
+  "description": "Currency converter by Alpha Technologies",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
