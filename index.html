@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Alpha Exchange - Currency Converter">
+  <title>Alpha Exchange | Alpha Technologies</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 14px;
+      min-height: 100vh;
+      background: #0b1220;
+      color: #edf3ff;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .brand {
+      text-align: center;
+      margin: 15px 0 25px;
+    }
+
+    .logo {
+      display: inline-grid;
+      place-items: center;
+      width: 55px;
+      height: 55px;
+      border-radius: 16px;
+      background: #087db4;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      margin-bottom: 5px;
+    }
+
+    .brand p,
+    .status,
+    .footer {
+      color: #9aaac2;
+    }
+
+    .panel {
+      background: #121e31;
+      border: 1px solid #263750;
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .top,
+    .settings {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      color: #9aaac2;
+    }
+
+    input,
+    select,
+    button {
+      font: inherit;
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      color: white;
+      background: #0c1728;
+      border: 1px solid #263750;
+    }
+
+    button {
+      color: white;
+      background: #1c2d46;
+      border: 1px solid #263750;
+      cursor: pointer;
+    }
+
+    .settings select {
+      width: auto;
+    }
+
+    .currency-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .swap {
+      text-align: center;
+      margin: 12px;
+    }
+
+    .swap button {
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .primary {
+      width: 100%;
+      margin-top: 15px;
+      background: #087db4;
+      font-weight: bold;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      background: #0b1b2e;
+      border-radius: 15px;
+    }
+
+    .result output {
+      display: block;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+  <header class="brand">
+    <div class="logo">A</div>
+    <h1>Alpha Exchange</h1>
+    <p>by Alpha Technologies</p>
+  </header>
+
+  <section class="panel">
+
+    <div class="top">
+      <strong id="heading">Konvètisè lajan</strong>
+
+      <div class="settings">
+        <select id="language">
+          <option value="ht">Kreyòl</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+        </select>
+
+        <button id="themeBtn">☼</button>
+      </div>
+    </div>
+
+    <label id="amountLabel" for="amount">Montan</label>
+    <input id="amount" type="number" min="0"
+      step="any" value="1">
+
+    <div class="currency-row">
+      <div>
+        <label id="fromLabel" for="from">Soti nan</label>
+        <select id="from"></select>
+      </div>
+
+      <div>
+        <label id="toLabel" for="to">Pou ale nan</label>
+        <select id="to"></select>
+      </div>
+    </div>
+
+    <div class="swap">
+      <button id="swap">⇅</button>
+    </div>
+
+    <button class="primary" id="convert">
+      Konvèti kounye a
+    </button>
+
+    <div class="result">
+      <small id="resultLabel">Rezilta</small>
+      <output id="result">—</output>
+      <small id="rate"></small>
+    </div>
+
+    <p class="status" id="status">
+      Ap chèche dènye to echanj yo…
+    </p>
+
+  </section>
+
+  <footer class="footer">
+    <p>Fondatè &amp; Direktè Jeneral:
+      <strong>Princivil Ralph</strong>
+    </p>
+
+    <p>To yo se estimasyon enfòmatif.</p>
+
+    <p>© <span id="year"></span> Alpha Technologies</p>
+  </footer>
+
+</main>
+
+<script src="./app.js"></script>
+</body>
+  </html>
